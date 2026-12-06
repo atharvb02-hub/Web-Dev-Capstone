@@ -1,0 +1,12 @@
+{
+  "name": "lms-capstone",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"const { spawn } = require('child_process'); const procs = [spawn('npm --prefix server run dev', { stdio: 'inherit', shell: true })]; fetch('http://localhost:5173').then(() => console.log('Client already running on http://localhost:5173')).catch(() => procs.push(spawn('npm --prefix client run dev', { stdio: 'inherit', shell: true }))); const stop = () => { procs.forEach((p) => p.kill()); process.exit(); }; process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "start": "node -e \"const { spawn } = require('child_process'); const procs = [spawn('npm --prefix server start', { stdio: 'inherit', shell: true })]; fetch('http://localhost:5173').then(() => console.log('Client already running on http://localhost:5173')).catch(() => procs.push(spawn('npm --prefix client run dev', { stdio: 'inherit', shell: true }))); const stop = () => { procs.forEach((p) => p.kill()); process.exit(); }; process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build"
+  }
+}
